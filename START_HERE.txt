@@ -1,0 +1,15 @@
+HALAF DOWNLOADER - START HERE
+
+This ZIP contains the first SwiftUI source-code starter.
+It is not yet a signed/installable IPA and cannot be built on an iPhone alone.
+
+To build:
+1. Use a Mac with Xcode.
+2. Create a new iOS App project named HalafDownloader (SwiftUI).
+3. Replace the generated Swift source files with the files in HalafDownloader/.
+4. Set iOS deployment target to 16.0 or later.
+5. Configure Signing & Capabilities with your Apple developer account/team.
+6. Build and test on an iPhone.
+
+Downloads are for direct file URLs and content you own or are authorized to download.
+YouTube extraction is intentionally not included.
