@@ -1,0 +1,44 @@
+
+name: Build Halaf Downloader
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  build-ios:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build iOS Simulator
+        run: |
+          xcodebuild \
+            -project HalafDownloader.xcodeproj \
+            -scheme HalafDownloader \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package application
+        run: |
+          cd build/DerivedData/Build/Products/Debug-iphonesimulator
+          zip -r "$GITHUB_WORKSPACE/HalafDownloader.zip" HalafDownloader.app
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: HalafDownloader
+          path: HalafDownloader.zip
